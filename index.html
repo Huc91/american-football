@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Sports</title>
+<style>
+  @font-face {
+    font-family: 'Berthold Imago';
+    src: url('Berthold Imago Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #fff;
+    color: #000;
+    font-family: 'Berthold Imago', sans-serif;
+    font-weight: normal;
+    text-transform: lowercase;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    border-top: 1px solid #000;
+    border-left: 1px solid #000;
+  }
+
+  .card {
+    border-right: 1px solid #000;
+    border-bottom: 1px solid #000;
+    padding: 28px 24px 24px;
+  }
+
+  .country-name {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: #999;
+    margin-bottom: 8px;
+  }
+
+  .sport-logo {
+    line-height: 0.85;
+    letter-spacing: 10%;
+  }
+
+  .sport-line1 {
+    display: block;
+    font-size: 48px;
+    color: #000;
+  }
+
+  .sport-line2 {
+    display: block;
+    font-size: 16px;
+    margin-top: 4px;
+    color: #000;
+    padding-left: 30px;
+    letter-spacing: 20%;
+  }
+</style>
+</head>
+<body>
+<div class="grid" id="grid"></div>
+<script>
+const data = {
+  "Afghanistan": "Afghan Buzkashi",
+  "Albania": "Albanian Soccer",
+  "Algeria": "Algerian Soccer",
+  "Andorra": "Andorran Soccer",
+  "Angola": "Angolan Soccer",
+  "Antigua and Barbuda": "Antiguan Cricket",
+  "Argentina": "Argentine Soccer",
+  "Armenia": "Armenian Soccer",
+  "Australia": "Australian Rules Football",
+  "Austria": "Austrian Alpine Skiing",
+  "Azerbaijan": "Azerbaijani Soccer",
+  "Bahamas": "Bahamian Track and Field",
+  "Bahrain": "Bahraini Soccer",
+  "Bangladesh": "Bangladeshi Cricket",
+  "Barbados": "Barbadian Cricket",
+  "Belarus": "Belarusian Ice Hockey",
+  "Belgium": "Belgian Soccer",
+  "Belize": "Belizean Soccer",
+  "Benin": "Beninese Soccer",
+  "Bhutan": "Bhutanese Archery",
+  "Bolivia": "Bolivian Soccer",
+  "Bosnia and Herzegovina": "Bosnian Soccer",
+  "Botswana": "Botswanan Soccer",
+  "Brazil": "Brazilian Soccer",
+  "Brunei": "Bruneian Soccer",
+  "Bulgaria": "Bulgarian Soccer",
+  "Burkina Faso": "Burkinabe Soccer",
+  "Burundi": "Burundian Soccer",
+  "Cambodia": "Cambodian Soccer",
+  "Cameroon": "Cameroonian Soccer",
+  "Canada": "Canadian Ice Hockey",
+  "Cape Verde": "Cape Verdean Soccer",
+  "Central African Republic": "CentralAfrican Soccer",
+  "Chad": "Chadian Soccer",
+  "Chile": "Chilean Soccer",
+  "China": "Chinese Table Tennis",
+  "Colombia": "Colombian Soccer",
+  "Comoros": "Comorian Soccer",
+  "Congo (Democratic Republic)": "Congolese Soccer",
+  "Congo (Republic)": "Congolese Soccer",
+  "Costa Rica": "Costa Rican Soccer",
+  "Croatia": "Croatian Soccer",
+  "Cuba": "Cuban Baseball",
+  "Cyprus": "Cypriot Soccer",
+  "Czech Republic": "Czech Ice Hockey",
+  "Denmark": "Danish Soccer",
+  "Djibouti": "Djiboutian Soccer",
+  "Dominica": "Dominican Cricket",
+  "Dominican Republic": "Dominican Baseball",
+  "Ecuador": "Ecuadorian Soccer",
+  "Egypt": "Egyptian Soccer",
+  "El Salvador": "Salvadoran Soccer",
+  "Equatorial Guinea": "Equatoguinean Soccer",
+  "Eritrea": "Eritrean Cycling",
+  "Estonia": "Estonian Basketball",
+  "Eswatini": "Swazi Soccer",
+  "Ethiopia": "Ethiopian Running",
+  "Fiji": "Fijian Rugby",
+  "Finland": "Finnish Ice Hockey",
+  "France": "French Soccer",
+  "Gabon": "Gabonese Soccer",
+  "Gambia": "Gambian Soccer",
+  "Georgia": "Georgian Rugby",
+  "Germany": "German Soccer",
+  "Ghana": "Ghanaian Soccer",
+  "Greece": "Greek Soccer",
+  "Grenada": "Grenadian Cricket",
+  "Guatemala": "Guatemalan Soccer",
+  "Guinea": "Guinean Soccer",
+  "Guinea-Bissau": "Guinean Soccer",
+  "Guyana": "Guyanese Cricket",
+  "Haiti": "Haitian Soccer",
+  "Honduras": "Honduran Soccer",
+  "Hungary": "Hungarian Soccer",
+  "Iceland": "Icelandic Handball",
+  "India": "Indian Cricket",
+  "Indonesia": "Indonesian Badminton",
+  "Iran": "Iranian Soccer",
+  "Iraq": "Iraqi Soccer",
+  "Ireland": "IrishGaelic Football",
+  "Italy": "Italian Soccer",
+  "Ivory Coast": "Ivorian Soccer",
+  "Jamaica": "Jamaican Track and Field",
+  "Japan": "Japanese Baseball",
+  "Jordan": "Jordanian Soccer",
+  "Kazakhstan": "Kazakhstani Boxing",
+  "Kenya": "Kenyan Long-Distance Running",
+  "Kiribati": "Kiribati Soccer",
+  "Kosovo": "Kosovan Soccer",
+  "Kuwait": "Kuwaiti Soccer",
+  "Kyrgyzstan": "Kyrgyz Soccer",
+  "Laos": "Laotian Soccer",
+  "Latvia": "Latvian Ice Hockey",
+  "Lebanon": "Lebanese Basketball",
+  "Lesotho": "Lesothan Soccer",
+  "Liberia": "Liberian Soccer",
+  "Libya": "Libyan Soccer",
+  "Liechtenstein": "Liechtenstein Alpine Skiing",
+  "Lithuania": "Lithuanian Basketball",
+  "Luxembourg": "Luxembourgian Cycling",
+  "Madagascar": "Malagasy Soccer",
+  "Malawi": "Malawian Soccer",
+  "Malaysia": "Malaysian Badminton",
+  "Maldives": "Maldivian Soccer",
+  "Mali": "Malian Soccer",
+  "Malta": "Maltese Soccer",
+  "Marshall Islands": "Marshallese Canoe Racing",
+  "Mauritania": "Mauritanian Soccer",
+  "Mauritius": "Mauritian Soccer",
+  "Mexico": "Mexican Soccer",
+  "Micronesia": "Micronesian Canoe Racing",
+  "Moldova": "Moldovan Soccer",
+  "Monaco": "Monacan Formula One",
+  "Mongolia": "Mongolian Wrestling",
+  "Montenegro": "Montenegrin Water Polo",
+  "Morocco": "Moroccan Soccer",
+  "Mozambique": "Mozambican Soccer",
+  "Myanmar": "Burmese Soccer",
+  "Namibia": "Namibian Soccer",
+  "Nauru": "Nauruan Weightlifting",
+  "Nepal": "Nepali Cricket",
+  "Netherlands": "Dutch Soccer",
+  "New Zealand": "NewZealand Rugby",
+  "Nicaragua": "Nicaraguan Baseball",
+  "Niger": "Nigerien Soccer",
+  "Nigeria": "Nigerian Soccer",
+  "North Korea": "North Korean Soccer",
+  "North Macedonia": "Macedonian Soccer",
+  "Norway": "Norwegian Cross-Country Skiing",
+  "Oman": "Omani Soccer",
+  "Pakistan": "Pakistani Cricket",
+  "Palau": "PalauanOutrigger Canoe Racing",
+  "Palestine": "Palestinian Soccer",
+  "Panama": "Panamanian Baseball",
+  "Papua New Guinea": "PapuaNew Guinean Rugby League",
+  "Paraguay": "Paraguayan Soccer",
+  "Peru": "Peruvian Soccer",
+  "Philippines": "Philippine Basketball",
+  "Poland": "Polish Soccer",
+  "Portugal": "Portuguese Soccer",
+  "Qatar": "Qatari Soccer",
+  "Romania": "Romanian Soccer",
+  "Russia": "Russian Ice Hockey",
+  "Rwanda": "Rwandan Soccer",
+  "Saint Kitts and Nevis": "Kittitian Cricket",
+  "Saint Lucia": "SaintLucian Cricket",
+  "Saint Vincent and the Grenadines": "Vincentian Cricket",
+  "Samoa": "Samoan Rugby",
+  "San Marino": "SanMarinese Soccer",
+  "Sao Tome and Principe": "SaoTomean Soccer",
+  "Saudi Arabia": "Saudi Soccer",
+  "Senegal": "Senegalese Wrestling",
+  "Serbia": "Serbian Tennis",
+  "Seychelles": "Seychellois Soccer",
+  "Sierra Leone": "Sierra Leonean Soccer",
+  "Singapore": "Singaporean Badminton",
+  "Slovakia": "Slovak Ice Hockey",
+  "Slovenia": "Slovenian Alpine Skiing",
+  "Solomon Islands": "Solomon Islands Soccer",
+  "Somalia": "Somali Soccer",
+  "South Africa": "SouthAfrican Rugby",
+  "South Korea": "SouthKorean Taekwondo",
+  "South Sudan": "SouthSudanese Athletics",
+  "Spain": "Spanish Soccer",
+  "Sri Lanka": "SriLankan Cricket",
+  "Sudan": "Sudanese Soccer",
+  "Suriname": "Surinamese Soccer",
+  "Sweden": "Swedish Ice Hockey",
+  "Switzerland": "Swiss Alpine Skiing",
+  "Syria": "Syrian Soccer",
+  "Taiwan": "Taiwanese Baseball",
+  "Tajikistan": "Tajik Wrestling",
+  "Tanzania": "Tanzanian Soccer",
+  "Thailand": "Thai Muay Thai",
+  "Timor-Leste": "Timorese Soccer",
+  "Togo": "Togolese Soccer",
+  "Tonga": "Tongan Rugby",
+  "Trinidad and Tobago": "Trinidadian Cricket",
+  "Tunisia": "Tunisian Soccer",
+  "Turkey": "Turkish Soccer",
+  "Turkmenistan": "Turkmen Soccer",
+  "Tuvalu": "Tuvaluan Soccer",
+  "Uganda": "Ugandan Soccer",
+  "Ukraine": "Ukrainian Soccer",
+  "United Arab Emirates": "Emirati Soccer",
+  "United Kingdom": "English Soccer",
+  "United States": "American Football",
+  "Uruguay": "Uruguayan Soccer",
+  "Uzbekistan": "Uzbek Soccer",
+  "Vanuatu": "Vanuatuan Cricket",
+  "Vatican City": "Vatican Soccer",
+  "Venezuela": "Venezuelan Baseball",
+  "Vietnam": "Vietnamese Soccer",
+  "Yemen": "Yemeni Soccer",
+  "Zambia": "Zambian Soccer",
+  "Zimbabwe": "Zimbabwean Cricket"
+};
+
+function splitSport(sport) {
+  const words = sport.split(' ');
+  if (words.length === 1) {
+    const mid = Math.ceil(words[0].length / 2);
+    return [words[0].slice(0, mid), words[0].slice(mid)];
+  }
+  const first = words[0];
+  const rest = words.slice(1).join('');
+  const breakAt = Math.max(2, Math.round(first.length * 0.72));
+  const string =  [first.slice(0, breakAt), first.slice(breakAt) + '' + rest];
+  return string;
+}
+
+const grid = document.getElementById('grid');
+Object.entries(data).forEach(([country, sport]) => {
+  const [line1, line2] = splitSport(sport);
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `
+    <div class="sport-logo">
+      <span class="sport-line1">${line1}</span>
+      <span class="sport-line2">${line2}</span>
+    </div>
+  `;
+  grid.appendChild(card);
+});
+</script>
+</body>
+</html>
